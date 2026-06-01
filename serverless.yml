@@ -1,0 +1,14 @@
+service: aws-node-express-api-project // name of service
+frameworkVersion: '3'
+
+provider:
+  name: aws
+  runtime: nodejs26.x
+  region: us-west-2
+
+functions:
+  api:
+    handler: src/server.handler // path of handler
+    name: express-api-function
+    events:
+      - httpApi: '*' // all paths
